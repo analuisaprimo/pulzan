@@ -15,7 +15,13 @@ import { useForma } from "./context";
 import { AppModals } from "./modals";
 import { LockScreen } from "./lock-screen";
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({
+  children,
+  publicLanding = false,
+}: {
+  children: ReactNode;
+  publicLanding?: boolean;
+}) {
   const { profile, setModal, locked, loading, lock, storageError } = useForma();
   const path = useLocation({ select: (location) => location.pathname });
   const nav = [
@@ -26,6 +32,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     { to: "/progresso" as const, label: "Progresso", icon: ChartNoAxesCombined },
   ];
 
+  if (publicLanding) return <>{children}</>;
   if (locked) return <LockScreen />;
   if (storageError)
     return (

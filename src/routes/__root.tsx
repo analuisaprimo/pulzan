@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -139,6 +140,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
@@ -172,7 +174,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <FormaProvider><AppShell><Outlet /></AppShell><Toaster theme="dark" position="top-center" /></FormaProvider> breaks all child routes. */}
       <FormaProvider>
-        <AppShell>
+        <AppShell publicLanding={pathname === "/"}>
           <Outlet />
         </AppShell>
         <Toaster theme="dark" position="top-center" />
