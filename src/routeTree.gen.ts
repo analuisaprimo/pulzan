@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as IaRouteImport } from './routes/ia'
 import { Route as NutricaoRouteImport } from './routes/nutricao'
 import { Route as ProgressoRouteImport } from './routes/progresso'
+import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as TreinoRouteImport } from './routes/treino'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const ProgressoRoute = ProgressoRouteImport.update({
   path: '/progresso',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TreinoRoute = TreinoRouteImport.update({
   id: '/treino',
   path: '/treino',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/ia': typeof IaRoute
   '/nutricao': typeof NutricaoRoute
   '/progresso': typeof ProgressoRoute
+  '/quiz': typeof QuizRoute
   '/treino': typeof TreinoRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/ia': typeof IaRoute
   '/nutricao': typeof NutricaoRoute
   '/progresso': typeof ProgressoRoute
+  '/quiz': typeof QuizRoute
   '/treino': typeof TreinoRoute
 }
 export interface FileRoutesById {
@@ -61,14 +69,16 @@ export interface FileRoutesById {
   '/ia': typeof IaRoute
   '/nutricao': typeof NutricaoRoute
   '/progresso': typeof ProgressoRoute
+  '/quiz': typeof QuizRoute
   '/treino': typeof TreinoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ia' | '/nutricao' | '/progresso' | '/treino'
+  fullPaths: '/' | '/ia' | '/nutricao' | '/progresso' | '/quiz' | '/treino'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ia' | '/nutricao' | '/progresso' | '/treino'
-  id: '__root__' | '/' | '/ia' | '/nutricao' | '/progresso' | '/treino'
+  to: '/' | '/ia' | '/nutricao' | '/progresso' | '/quiz' | '/treino'
+  id:
+    '__root__' | '/' | '/ia' | '/nutricao' | '/progresso' | '/quiz' | '/treino'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +86,7 @@ export interface RootRouteChildren {
   IaRoute: typeof IaRoute
   NutricaoRoute: typeof NutricaoRoute
   ProgressoRoute: typeof ProgressoRoute
+  QuizRoute: typeof QuizRoute
   TreinoRoute: typeof TreinoRoute
 }
 
@@ -109,6 +120,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgressoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/treino': {
       id: '/treino'
       path: '/treino'
@@ -124,6 +142,7 @@ const rootRouteChildren: RootRouteChildren = {
   IaRoute: IaRoute,
   NutricaoRoute: NutricaoRoute,
   ProgressoRoute: ProgressoRoute,
+  QuizRoute: QuizRoute,
   TreinoRoute: TreinoRoute,
 }
 export const routeTree = rootRouteImport

@@ -174,7 +174,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <FormaProvider><AppShell><Outlet /></AppShell><Toaster theme="dark" position="top-center" /></FormaProvider> breaks all child routes. */}
       <FormaProvider>
-        <AppShell publicLanding={pathname === "/"}>
+        <AppShell publicLanding={pathname === "/" || pathname === "/quiz"}>
           <Outlet />
         </AppShell>
         <Toaster theme="dark" position="top-center" />

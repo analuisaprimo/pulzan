@@ -255,9 +255,11 @@ function HomePage() {
                 </svg>
               </div>
               <div className="pulzan-service-copy">
-                <h3>Cursos Online Premium</h3>
+                <h3>
+                  <a href="/quiz">Cursos Online Premium</a>
+                </h3>
                 <p>Aprenda com o método PULZAN e desenvolva novas habilidades para o mercado.</p>
-                <a href="#cursos">
+                <a href="/quiz">
                   Ver cursos <ArrowRight size={15} />
                 </a>
               </div>
