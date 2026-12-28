@@ -41,8 +41,6 @@ const navigation = [
   { label: "Contato", href: "#contato" },
 ];
 
-const pulzanZGlyph = "M2 4H12V6L3 18L12 19V21H1V18L9 6H1V5Z";
-
 function PulzanLogo({ footer = false }: { footer?: boolean }) {
   return (
     <a
@@ -56,11 +54,7 @@ function PulzanLogo({ footer = false }: { footer?: boolean }) {
 }
 
 function PulzanSymbol({ className }: { className: string }) {
-  return (
-    <svg className={className} viewBox="0 0 14 24" aria-hidden="true" focusable="false">
-      <path d={pulzanZGlyph} fill="currentColor" />
-    </svg>
-  );
+  return <img className={className} src="/pulzan-z-mark.png" alt="" aria-hidden="true" />;
 }
 
 function HomePage() {
@@ -209,9 +203,7 @@ function HomePage() {
             <article className="pulzan-service-card">
               <div className="pulzan-service-art pulzan-laptop-art" aria-hidden="true">
                 <div className="pulzan-laptop-screen">
-                  <svg viewBox="0 0 14 24" className="pulzan-laptop-z">
-                    <path d={pulzanZGlyph} fill="currentColor" />
-                  </svg>
+                  <img className="pulzan-laptop-z" src="/pulzan-z-mark.png" alt="" />
                 </div>
                 <div className="pulzan-laptop-base" />
               </div>

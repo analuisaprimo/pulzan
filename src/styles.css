@@ -207,9 +207,8 @@
   left: 50%;
   display: block;
   width: 100%;
-  height: 125%;
-  overflow: visible;
-  color: #73a9d8;
+  height: 100%;
+  object-fit: contain;
   filter: drop-shadow(10px 14px 0 rgb(7 53 100 / 10%));
   opacity: .28;
   transform: translate(-50%, -50%);
@@ -380,9 +379,9 @@
   content: "";
 }
 .pulzan-laptop-z {
-  width: 34px;
-  height: 58px;
-  color: #39a9f5;
+  width: 70%;
+  max-height: 72px;
+  object-fit: contain;
   filter: drop-shadow(0 0 8px rgb(57 169 245 / 50%));
   transform: translateZ(8px);
 }
@@ -562,7 +561,7 @@
   .pulzan-hero { min-height: 395px; grid-template-columns: 1fr .8fr; }
   .pulzan-hero-copy { padding-left: 0; }
   .pulzan-hero-art { right: -4%; width: 59%; }
-  .pulzan-hero-symbol { width: 100%; height: 125%; }
+  .pulzan-hero-symbol { width: 100%; height: 100%; }
   .pulzan-hero-mascot { right: 4%; width: 82%; }
   .pulzan-featured { grid-template-columns: 1.1fr .8fr; }
   .pulzan-feature-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -615,7 +614,7 @@
   .pulzan-hero-art { top: auto; right: -18px; bottom: 0; width: 100%; height: 280px; }
   .pulzan-hero-art::before { top: 10px; right: -1%; width: 85%; }
   .pulzan-hero-orbit { bottom: 15%; }
-  .pulzan-hero-symbol { width: 100%; height: 125%; }
+  .pulzan-hero-symbol { width: 100%; height: 100%; }
   .pulzan-hero-mascot { right: 10%; bottom: -3%; width: 69%; max-height: 280px; }
   .pulzan-featured { grid-template-columns: 1fr; gap: 6px; padding: 21px; border-radius: 22px; }
   .pulzan-featured h2 { font-size: 27px; }
